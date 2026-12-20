@@ -1,0 +1,6 @@
+streamlit>=1.37
+opencv-python-headless>=4.9
+numpy
+pandas>=2.0
+requests
+psutil

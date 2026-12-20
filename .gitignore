@@ -1,0 +1,15 @@
+.gemini_key
+.streamlit/secrets.toml
+.env
+.venv/
+venv/
+alerts/
+__pycache__/
+*.pyc
+full_project_for_review.txt
+benchmark_video.py
+*.zip
+*.7z
+*.docx
+*.pptx
+*.pdf
