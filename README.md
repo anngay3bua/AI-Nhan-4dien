@@ -1,4 +1,4 @@
-# Nhận diện hành vi nguy hiểm trong video / camera trực tiếp (bản nâng cấp)
+# Nhận diện hành vi nguy hiểm trong video / camera trực tiếp
 
 ## Cài đặt (làm 1 lần)
 
@@ -49,7 +49,7 @@ Mở app rồi dán Gemini API key vào thanh bên trái (hoặc đặt biến m
 - Video dài sẽ tự giãn khoảng cách lấy khung hình để không vượt "Tối đa khung hình / video".
 - Camera trực tiếp chỉ chạy khi bạn chạy app trên máy có camera (không dùng được trên server từ xa).
 
-## Tính năng nâng cấp
+## Tính năng chính
 
 - **Lọc cảnh tĩnh** (OpenCV): đoạn không chuyển động sẽ không gọi AI, tiết kiệm chi phí. Cứ 4 đoạn tĩnh liên tiếp vẫn kiểm tra lại 1 lần để không bỏ sót (vd. người ngã nằm yên, khói).
 - **Phân tích song song** nhiều đoạn video (chỉnh số luồng ở thanh bên).
@@ -76,7 +76,7 @@ Mở app rồi dán Gemini API key vào thanh bên trái (hoặc đặt biến m
 - Kết quả AI chỉ mang tính hỗ trợ, cần người xác nhận trước khi hành động (đặc biệt với cảnh báo bạo lực).
 - Ngưỡng chuyển động mặc định 2.0; camera nhiễu nhiều thì tăng lên, muốn nhạy hơn thì giảm xuống.
 
-## Cập nhật mới
+## Chi tiết kỹ thuật & giao diện
 
 - **Tỉ lệ khung hình**: video tải lên hiển thị cạnh bảng điều khiển (cột 3:2), tối đa cao 460px, giữ đúng tỉ lệ; camera trực tiếp xem trước 640px.
 - **18 loại nguy hiểm** (bạo lực, vũ khí, cháy nổ, té ngã/bất tỉnh, cấp cứu y tế, tai nạn, đột nhập/trộm, đe dọa, tự làm hại, trẻ em gặp nguy, hoảng loạn, điện/hóa chất, an toàn lao động, đuối nước, vật khả nghi, phá hoại...), thang mức Thấp/Trung bình/Cao có tiêu chí rõ và **điểm nguy cơ 0-100** cho từng đoạn.

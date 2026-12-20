@@ -1,18 +1,11 @@
 """
-Nhận diện hành vi nguy hiểm trong video / camera trực tiếp bằng Gemini (vision) - PHIÊN BẢN NÂNG CẤP.
+Hệ thống giám sát và nhận diện hành vi nguy hiểm trong video và camera trực tiếp (AI-Vision).
+Đồ án môn Hệ điều hành: áp dụng Producer–Consumer, Priority Scheduling + Aging + Min-Priority Victim
+Replacement, đồng bộ hóa đa luồng (Mutex Lock, Event, Condition, BoundedSemaphore, Thread-Local Storage),
+Least-Wait Round-Robin đa khóa, Adaptive Backpressure, Async Disk I/O và tiền xử lý OpenCV
+(Grid Motion 8x6, CLAHE, Asymmetric EMA, IoU Deduplication) kết hợp Google Gemini API.
 
-Điểm mới so với bản cũ:
-  1. Lọc chuyển động (OpenCV): bỏ qua đoạn cảnh tĩnh -> tiết kiệm tiền và thời gian gọi API.
-  2. Phân tích nhiều đoạn video song song (ThreadPoolExecutor) -> nhanh hơn 2-4 lần.
-  3. AI trả thêm "độ tin cậy" (0-100); ngưỡng cảnh báo và độ tin cậy tối thiểu chỉnh được.
-  4. Giảm báo động giả: prompt phân biệt đánh nhau thật / thể thao / đùa giỡn, đọc JSON có thử lại.
-  5. Lưu đúng khung hình gần thời điểm nguy hiểm nhất (không chỉ khung giữa đoạn).
-  6. Hỏi đáp AI nhớ ngữ cảnh các câu hỏi trước.
-  7. Xuất CSV + JSON; thống kê thêm mức nguy hiểm cao nhất, lọc chỉ hành vi nguy hiểm.
-  8. Ảnh cảnh báo có KHUNG ĐÁNH DẤU vùng nguy hiểm, tự lưu ra thư mục.
-  9. Dùng Gemini (có gói miễn phí) làm nhà cung cấp AI.
-
-Chạy:  streamlit run app.py
+Chạy:  .\\.venv\\Scripts\\streamlit.exe run app.py
 """
 
 import base64
@@ -472,7 +465,7 @@ class LLM:
             t0 = time.monotonic()
             try:
                 with self.sem:
-                    r = self._http().post(url, json=body, timeout=(5, 60),  # 5s kết nối, 60s chờ đọc (trước 90s)
+                    r = self._http().post(url, json=body, timeout=(5, 60),  # 5s kết nối, 60s chờ đọc
                                           headers={"x-goog-api-key": self.keys[ki], "Content-Type": "application/json"})
             except (requests.ConnectionError, requests.Timeout) as ex:
                 self._tls.s = None  # bỏ kết nối hỏng, lần sau tạo mới
@@ -496,7 +489,7 @@ class LLM:
                     wait = float(r.headers.get("Retry-After", 0))
                 except ValueError:
                     wait = 0
-                base = 8 * (attempt + 1) if r.status_code == 429 else 2 * (2 ** attempt)  # 5xx thử lại nhanh hơn (trước 8s)
+                base = 8 * (attempt + 1) if r.status_code == 429 else 2 * (2 ** attempt)  # 5xx thử lại nhanh hơn
                 time.sleep(min(60, wait or base))
                 attempt += 1
                 continue
@@ -1197,15 +1190,8 @@ def make_preview(frame, width: int = 640, alarm: bool = False):
 # ==========================================================================
 st.set_page_config(page_title="Nhận diện hành vi nguy hiểm", page_icon="🛡️", layout="wide",
                    initial_sidebar_state="expanded")  # mở sẵn thanh bên để thấy ô nhập API key
-from theme import CSS, HERO, BRAND, usage_html, status_css, sys_html
+from theme import CSS, HERO, BRAND, usage_html, sys_html
 st.markdown(CSS, unsafe_allow_html=True)
-status_slot = st.empty()  # chỗ giữ CSS trạng thái linh vật; cập nhật được cả khi đang chạy camera
-
-
-def refresh_mascot():
-    """Tính lại số cảnh báo và cập nhật linh vật (gọi sau mỗi lần ghi nhận kết quả mới)."""
-    df_cur = pd.DataFrame(st.session_state.log)
-    status_slot.markdown(status_css(0 if df_cur.empty else int(danger_mask(df_cur).sum())), unsafe_allow_html=True)
 
 # Khởi tạo bộ nhớ phiên làm việc.
 for key, default in [("log", []), ("summaries", []), ("key_frames", []), ("chat", []), ("emotions", [])]:
@@ -1671,7 +1657,6 @@ with tab_live:
                                 raise out
                             res = out
                             alerts, saved = record_result("live", fut_seg, res, cfg)
-                            refresh_mascot()
                             usage_slot.markdown(usage_html(llm), unsafe_allow_html=True)
                             recent_events = (res["events"] + recent_events)[:8]
                             ema_val = res.get("risk_ema", res["risk"])
@@ -1726,6 +1711,3 @@ with tab_live:
                     pass
     else:
         st.session_state.live_active = False
-
-# ----- Linh vật phản ứng theo số cảnh báo (chỉ đổi CSS, không ảnh hưởng logic) -----
-refresh_mascot()

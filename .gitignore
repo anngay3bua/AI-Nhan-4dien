@@ -8,6 +8,7 @@ __pycache__/
 *.pyc
 full_project_for_review.txt
 benchmark_video.py
+generate_slides.py
 *.zip
 *.7z
 *.docx

@@ -71,55 +71,8 @@ BRAND = ("<div class='brand'><svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2
 HERO = """<div class="hero"><span class="dot"></span><div><h1>Nhận diện hành vi nguy hiểm</h1>
 <p>Phân tích video &amp; camera trực tiếp bằng AI · thống kê · hỏi đáp</p></div><span class="tag">AI VISION</span></div>"""
 
-# ===================== NHÂN VẬT CHIBI (thuần CSS + SVG, không dùng JS) =====================
-_EYES = "<g class='eyes'>{}</g>"
-ROBOT = ("<svg class='chibi robot' viewBox='0 0 100 120' xmlns='http://www.w3.org/2000/svg'><g class='bob'>"
- "<line x1='50' y1='15' x2='50' y2='27' stroke='#22d3ee' stroke-width='3'/><circle class='glow' cx='50' cy='11' r='5' fill='#22d3ee'/>"
- "<rect x='10' y='44' width='9' height='16' rx='4' fill='#8b5cf6'/><rect x='81' y='44' width='9' height='16' rx='4' fill='#8b5cf6'/>"
- "<rect x='18' y='26' width='64' height='48' rx='22' fill='#12203a' stroke='#22d3ee' stroke-width='2.5'/>"
- "<rect x='26' y='38' width='48' height='26' rx='13' fill='#050a14'/>"
- "<g class='eyes'><ellipse cx='40' cy='51' rx='5' ry='6' fill='#22d3ee'/><ellipse cx='60' cy='51' rx='5' ry='6' fill='#22d3ee'/></g>"
- "<circle cx='31' cy='60' r='3' fill='#8b5cf6' opacity='.6'/><circle cx='69' cy='60' r='3' fill='#8b5cf6' opacity='.6'/>"
- "<rect x='34' y='76' width='32' height='26' rx='12' fill='#12203a' stroke='#8b5cf6' stroke-width='2.5'/>"
- "<circle class='glow' cx='50' cy='89' r='4' fill='#22d3ee'/>"
- "<rect x='23' y='80' width='10' height='18' rx='5' fill='#8b5cf6'/>"
- "<g class='wave'><rect x='67' y='80' width='10' height='18' rx='5' fill='#22d3ee'/></g>"
- "<rect x='38' y='102' width='9' height='9' rx='4' fill='#8b5cf6'/><rect x='53' y='102' width='9' height='9' rx='4' fill='#8b5cf6'/>"
- "</g></svg>")
-CAT = ("<svg class='chibi' viewBox='0 0 100 115' xmlns='http://www.w3.org/2000/svg'><g class='bob2'>"
- "<path class='tail' d='M68 96 q22 -2 15 -26' stroke='#f5a3c7' stroke-width='7' fill='none' stroke-linecap='round'/>"
- "<ellipse cx='50' cy='94' rx='20' ry='16' fill='#fff3f8'/>"
- "<path d='M20 42 L23 12 L45 29Z' fill='#fff3f8' stroke='#f5a3c7' stroke-width='2.5' stroke-linejoin='round'/>"
- "<path d='M80 42 L77 12 L55 29Z' fill='#fff3f8' stroke='#f5a3c7' stroke-width='2.5' stroke-linejoin='round'/>"
- "<path d='M26 36 L27 21 L38 30Z' fill='#f5a3c7'/><path d='M74 36 L73 21 L62 30Z' fill='#f5a3c7'/>"
- "<ellipse cx='50' cy='54' rx='34' ry='30' fill='#fff3f8' stroke='#f5a3c7' stroke-width='2.5'/>"
- "<circle cx='16' cy='58' r='6' fill='#22d3ee'/><circle cx='84' cy='58' r='6' fill='#22d3ee'/>"
- "<g class='eyes'><ellipse cx='38' cy='55' rx='4.5' ry='6' fill='#1b2540'/><ellipse cx='62' cy='55' rx='4.5' ry='6' fill='#1b2540'/>"
- "<circle cx='36.5' cy='52.5' r='1.7' fill='#fff'/><circle cx='60.5' cy='52.5' r='1.7' fill='#fff'/></g>"
- "<ellipse cx='27' cy='65' rx='6' ry='3.5' fill='#ff8fb8' opacity='.6'/><ellipse cx='73' cy='65' rx='6' ry='3.5' fill='#ff8fb8' opacity='.6'/>"
- "<path d='M45 66 q2.5 4 5 0 q2.5 4 5 0' stroke='#1b2540' stroke-width='2' fill='none' stroke-linecap='round'/>"
- "<ellipse cx='40' cy='108' rx='8' ry='5' fill='#fff3f8' stroke='#f5a3c7' stroke-width='2'/>"
- "<ellipse cx='60' cy='108' rx='8' ry='5' fill='#fff3f8' stroke='#f5a3c7' stroke-width='2'/>"
- "</g></svg>")
-
-MASCOT_CSS = """<style>
-.chibi{width:100%;height:auto;overflow:visible;display:block}
-.bob{animation:bob 2.6s ease-in-out infinite}.bob2{animation:bob 3.1s ease-in-out .5s infinite}
-@keyframes bob{50%{transform:translateY(-5px)}}
-.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
-@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
-.glow{animation:gl 1.6s ease-in-out infinite}@keyframes gl{50%{opacity:.3}}
-.wave{transform-box:view-box;transform-origin:72px 82px;animation:wv 1.8s ease-in-out infinite}
-@keyframes wv{0%,55%,100%{transform:rotate(0)}65%{transform:rotate(-35deg)}75%{transform:rotate(8deg)}85%{transform:rotate(-30deg)}}
-.tail{transform-box:view-box;transform-origin:68px 96px;animation:tl 1.4s ease-in-out infinite}
-@keyframes tl{50%{transform:rotate(14deg)}}
-.mascots{position:fixed;right:18px;bottom:10px;z-index:99;display:flex;align-items:flex-end;gap:6px;pointer-events:none;user-select:none}
-.mascots .m{width:64px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
-.mascots .bubble{position:absolute;right:8px;bottom:104px;white-space:nowrap;font:600 .72rem 'Inter',sans-serif;color:#e6edf7;
- background:rgba(14,22,38,.92);border:1px solid #22d3ee;border-radius:12px;padding:5px 10px;opacity:0;animation:bb 9s ease-in-out infinite}
-.mascots .bubble:after{content:'';position:absolute;bottom:-6px;right:34px;width:9px;height:9px;background:inherit;
- border-right:1px solid #22d3ee;border-bottom:1px solid #22d3ee;transform:rotate(45deg)}
-@keyframes bb{0%,8%{opacity:0;transform:translateY(6px)}14%,40%{opacity:1;transform:none}48%,100%{opacity:0}}
+# ===================== THẺ THỐNG KÊ & GIÁM SÁT HỆ THỐNG =====================
+PANEL_CSS = """<style>
 .usage{margin-top:.8rem;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .usage .ut{font:500 .66rem 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--mu)}
 .usage .uv{font:700 1.5rem 'JetBrains Mono',monospace;color:var(--cy)}
@@ -131,16 +84,9 @@ MASCOT_CSS = """<style>
 .sysbox .lb span{font-family:'JetBrains Mono',monospace;color:var(--mu);font-size:.7rem}
 .sysbox .bar{height:6px;border-radius:6px;background:#16233b;margin-top:4px;overflow:hidden}
 .sysbox .bar b{display:block;height:100%;border-radius:6px;transition:width .5s}
-.hero .pet{width:58px;flex:none;margin-left:4px}
-@media(max-width:900px){.mascots{display:none}}
-@media(prefers-reduced-motion:reduce){.chibi *{animation:none!important}.mascots .bubble{animation:none;opacity:0}}
 </style>"""
-MASCOTS = ("<div class='mascots'><div class='bubble'>Đang canh gác cho bạn 👀</div>"
-           f"<div class='m'>{CAT}</div><div class='m'>{ROBOT}</div></div>")
 
-CSS = CSS + MASCOT_CSS + MASCOTS
-HERO = HERO.replace('<span class="tag">AI VISION</span></div>',
-                    f'<span class="tag">AI VISION</span><div class="pet">{CAT}</div></div>')
+CSS = CSS + PANEL_CSS
 
 
 def usage_html(llm) -> str:
@@ -154,16 +100,6 @@ def usage_html(llm) -> str:
     note = "" if llm.model_used == llm.model else f"<br><b>↪ dự phòng:</b> {used}"
     return (f"<div class='usage'><div class='ut'>TOKEN ĐÃ DÙNG</div><div class='uv'>{tk:,}</div>"
             f"<div class='us'>{getattr(llm, 'calls', 0)} lần gọi{lat}{kn} · {html.escape(str(llm.model_used).split('/')[-1])}{note}</div></div>")
-
-
-def status_css(n_alerts: int) -> str:
-    """Có cảnh báo: robot đỏ rung nhẹ + bong bóng báo; không có: để nguyên giao diện mặc định."""
-    if n_alerts <= 0:
-        return ""
-    return ("<style>.robot .eyes ellipse,.robot .glow{fill:#ef4444!important}.robot rect[stroke]{stroke:#ef4444!important}"
-            ".robot .bob{animation:shk .35s linear infinite}@keyframes shk{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}"
-            ".mascots .bubble{animation:none!important;opacity:1!important;border-color:#ef4444!important;font-size:0!important}"
-            f".mascots .bubble:before{{content:'⚠ {n_alerts} cảnh báo!';font-size:.72rem;color:#fecaca}}</style>")
 
 
 _cpu_primed = False
